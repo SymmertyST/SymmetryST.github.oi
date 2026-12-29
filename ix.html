@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>符文图鉴 · 五系符文全解析</title>
+<style>
+  :root{
+    --bg:#070a11;
+    --bg-2:#0b101b;
+    --panel:#0f1626;
+    --panel-2:#141d31;
+    --line:rgba(200,170,110,.16);
+    --gold:#c8aa6e;
+    --gold-bright:#f0e6d2;
+    --text:#dfe4ee;
+    --muted:#8b93a7;
+    --number:#f2ddb0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(53,198,198,.08), transparent 60%),
+      radial-gradient(1000px 700px at -5% 10%, rgba(123,92,240,.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  ::selection{background:rgba(200,170,110,.35);color:#fff}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 32px;
+    background:rgba(7,10,17,.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .brand-mark{
+    width:34px;height:34px;border-radius:8px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,#2a2214,#171208);
+    border:1px solid rgba(200,170,110,.55);
+    color:var(--gold-bright);
+    box-shadow:0 0 18px rgba(200,170,110,.18) inset;
+  }
+  .brand-name{font-family:Georgia,"Songti SC","SimSun",serif;font-size:18px;letter-spacing:.18em;color:var(--gold-bright)}
+  .brand-sub{font-size:10px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+  .top-meta{display:flex;align-items:center;gap:18px;font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+  .top-meta b{color:var(--gold);font-weight:600}
+
+  /* ---------- 首屏 ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:92px 24px 72px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-40% -10% auto;
+    height:620px;
+    background:conic-gradient(from 180deg at 50% 50%,
+      rgba(200,170,110,.0), rgba(200,170,110,.10), rgba(123,92,240,.10), rgba(53,198,198,.08), rgba(200,170,110,.0));
+    filter:blur(70px);
+    animation:spinSlow 28s linear infinite;
+    pointer-events:none;
+  }
+  .hero-ring{
+    position:absolute;left:50%;top:50%;
+    width:560px;height:560px;max-width:86vw;max-height:86vw;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    border:1px dashed rgba(200,170,110,.16);
+    pointer-events:none;
+    animation:spinSlow 60s linear infinite;
+  }
+  .hero-ring::before{
+    content:"";position:absolute;inset:38px;border-radius:50%;
+    border:1px solid rgba(200,170,110,.08);
+  }
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .hero-ring{animation-name:spinCenter}
+  @keyframes spinCenter{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .hero-inner{position:relative;z-index:1}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11.5px;letter-spacing:.36em;color:var(--gold);
+    text-transform:uppercase;
+    padding:7px 16px;border:1px solid rgba(200,170,110,.28);border-radius:999px;
+    background:rgba(200,170,110,.05);
+    margin-bottom:26px;
+  }
+  .hero-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .hero h1{
+    font-family:Georgia,"Songti SC","SimSun",serif;
+    font-size:clamp(40px,6.4vw,76px);
+    font-weight:600;
+    letter-spacing:.14em;
+    color:var(--gold-bright);
+    line-height:1.12;
+    text-shadow:0 0 46px rgba(200,170,110,.28);
+  }
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero-en{
+    margin-top:12px;font-size:12.5px;letter-spacing:.46em;color:var(--muted);
+    text-transform:uppercase;
+  }
+  .hero-desc{
+    max-width:640px;margin:26px auto 0;color:#a7b0c4;font-size:15px;line-height:1.9;
+  }
+  .hero-stats{
+    display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px;
+  }
+  .stat{
+    min-width:132px;padding:16px 22px;border-radius:12px;
+    background:linear-gradient(180deg,rgba(20,29,49,.9),rgba(15,22,38,.65));
+    border:1px solid var(--line);
+    text-align:center;
+    transition:border-color .25s,transform .25s;
+  }
+  .stat:hover{border-color:rgba(200,170,110,.42);transform:translateY(-2px)}
+  .stat b{display:block;font-family:Georgia,serif;font-size:28px;font-weight:600;color:var(--gold-bright);line-height:1.2}
+  .stat span{font-size:11.5px;letter-spacing:.18em;color:var(--muted)}
+
+  /* ---------- 吸顶控制条 ---------- */
+  .controls{
+    position:sticky;top:63px;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding:14px 32px;
+    background:rgba(8,12,20,.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.02);
+    color:#b8c0d0;font-size:13.5px;letter-spacing:.06em;
+    transition:all .22s ease;
+    font-family:inherit;
+  }
+  .tab .dot{width:8px;height:8px;border-radius:50%;background:var(--c,#c8aa6e);box-shadow:0 0 8px var(--c,#c8aa6e);opacity:.85}
+  .tab .cnt{font-size:11px;color:var(--muted);font-family:Georgia,serif}
+  .tab:hover{border-color:rgba(255,255,255,.2);color:#fff}
+  .tab.active{
+    color:#0a0e17;font-weight:600;
+    background:linear-gradient(135deg,var(--c,#c8aa6e),color-mix(in srgb,var(--c,#c8aa6e) 65%, #fff));
+    border-color:transparent;
+    box-shadow:0 4px 18px color-mix(in srgb,var(--c,#c8aa6e) 35%, transparent);
+  }
+  .tab.active .dot{background:#0a0e17;box-shadow:none;opacity:.7}
+  .tab.active .cnt{color:rgba(10,14,23,.7)}
+
+  .search-box{position:relative;flex:0 1 300px;min-width:220px}
+  .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
+  .search-box input{
+    width:100%;padding:9px 14px 9px 36px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.03);
+    color:var(--text);font-size:13.5px;font-family:inherit;outline:none;
+    transition:border-color .2s,box-shadow .2s,background .2s;
+  }
+  .search-box input::placeholder{color:#6b7386}
+  .search-box input:focus{
+    border-color:rgba(200,170,110,.55);
+    background:rgba(200,170,110,.04);
+    box-shadow:0 0 0 4px rgba(200,170,110,.08);
+  }
+
+  /* ---------- 主体 ---------- */
+  main{max-width:1280px;margin:0 auto;padding:0 32px 90px}
+
+  .path-section{
+    padding-top:74px;
+    scroll-margin-top:128px;
+  }
+  .path-head{
+    display:flex;align-items:center;gap:20px;
+    padding-bottom:22px;margin-bottom:30px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    position:relative;
+  }
+  .path-head::after{
+    content:"";position:absolute;left:0;bottom:-1px;width:120px;height:1px;
+    background:linear-gradient(90deg,var(--pc),transparent);
+  }
+  .path-emblem{
+    width:62px;height:62px;flex:none;border-radius:16px;
+    display:grid;place-items:center;
+    color:var(--pc);
+    background:
+      radial-gradient(circle at 30% 25%, color-mix(in srgb,var(--pc) 26%, transparent), transparent 70%),
+      var(--panel);
+    border:1px solid color-mix(in srgb,var(--pc) 45%, transparent);
+    box-shadow:0 0 26px color-mix(in srgb,var(--pc) 22%, transparent);
+  }
+  .path-emblem svg{width:30px;height:30px}
+  .path-titles{flex:1;min-width:0}
+  .path-titles h2{
+    font-family:Georgia,"Songti SC","SimSun",serif;
+    font-size:30px;letter-spacing:.18em;color:var(--gold-bright);font-weight:600;
+    line-height:1.25;
+  }
+  .path-titles .sub{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    margin-top:5px;font-size:12px;color:var(--muted);letter-spacing:.14em;
+  }
+  .path-titles .sub .en{text-transform:uppercase;color:var(--pc);font-weight:600}
+  .path-titles .sub .tag{
+    padding:2px 10px;border-radius:999px;font-size:11.5px;letter-spacing:.08em;
+    border:1px solid color-mix(in srgb,var(--pc) 35%, transparent);
+    background:color-mix(in srgb,var(--pc) 10%, transparent);
+    color:color-mix(in srgb,var(--pc) 80%, #fff);
+  }
+  .path-count{
+    font-family:Georgia,serif;font-size:13px;color:var(--muted);letter-spacing:.1em;
+    white-space:nowrap;
+  }
+  .path-count b{font-size:22px;color:var(--pc);font-weight:600;margin-right:2px}
+
+  .group-title{
+    display:flex;align-items:center;gap:12px;
+    font-size:12.5px;letter-spacing:.26em;color:var(--muted);
+    margin:0 0 16px 2px;
+  }
+  .group-title::before{
+    content:"";width:16px;height:1px;background:var(--pc);
+  }
+  .group-title .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.08),transparent)}
+
+  .grid{display:grid;gap:16px}
+  .grid.keystones{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:38px}
+  .grid.keystones.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid.regular{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+
+  /* ---------- 符文卡片 ---------- */
+  .rune-card{
+    position:relative;
+    display:flex;flex-direction:column;
+    padding:22px 22px 20px;
+    border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--panel-2) 0%,var(--panel) 100%);
+    border:1px solid rgba(255,255,255,.07);
+    cursor:pointer;outline:none;
+    transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+    overflow:hidden;
+  }
+  .rune-card::before{
+    content:"";position:absolute;inset:0 0 auto;height:2px;
+    background:linear-gradient(90deg,transparent,var(--pc),transparent);
+    opacity:0;transition:opacity .24s;
+  }
+  .rune-card:hover,.rune-card:focus-visible{
+    transform:translateY(-4px);
+    border-color:color-mix(in srgb,var(--pc) 52%, transparent);
+    box-shadow:0 14px 34px -14px color-mix(in srgb,var(--pc) 42%, transparent), 0 0 0 1px color-mix(in srgb,var(--pc) 18%, transparent);
+  }
+  .rune-card:hover::before,.rune-card:focus-visible::before{opacity:1}
+  .rune-card.keystone{
+    padding:26px 26px 24px;
+    background:
+      radial-gradient(420px 180px at 100% 0%, color-mix(in srgb,var(--pc) 14%, transparent), transparent 70%),
+      linear-gradient(180deg,var(--panel-2) 0%,var(--panel) 100%);
+    border-color:color-mix(in srgb,var(--pc) 22%, transparent);
+  }
+  .rune-card.keystone::after{
+    content:"";position:absolute;right:-36px;bottom:-36px;width:130px;height:130px;border-radius:50%;
+    border:1px solid color-mix(in srgb,var(--pc) 22%, transparent);
+    pointer-events:none;
+  }
+  .card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .card-icon{
+    width:38px;height:38px;flex:none;border-radius:10px;
+    display:grid;place-items:center;
+    color:var(--pc);
+    background:color-mix(in srgb,var(--pc) 12%, transparent);
+    border:1px solid color-mix(in srgb,var(--pc) 30%, transparent);
+  }
+  .rune-card.keystone .card-icon{width:46px;height:46px;border-radius:12px}
+  .card-icon svg{width:19px;height:19px}
+  .rune-card.keystone .card-icon svg{width:23px;height:23px}
+  .card-name{
+    font-family:Georgia,"Songti SC","SimSun",serif;
+    font-size:18.5px;font-weight:600;letter-spacing:.06em;color:var(--gold-bright);
+    line-height:1.3;
+  }
+  .rune-card.keystone .card-name{font-size:21px}
+  .card-badge{
+    margin-left:auto;flex:none;
+    font-size:10.5px;letter-spacing:.18em;
+    padding:3px 9px;border-radius:999px;
+    color:color-mix(in srgb,var(--pc) 85%, #fff);
+    border:1px solid color-mix(in srgb,var(--pc) 40%, transparent);
+    background:color-mix(in srgb,var(--pc) 12%, transparent);
+    white-space:nowrap;
+  }
+  .card-desc{font-size:14px;line-height:1.88;color:#b4bdd0;flex:1}
+  .card-desc p+p{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.07)}
+  .rune-card.keystone .card-desc{font-size:14.5px;color:#c3cbdb}
+  .num{color:var(--number);font-weight:600;font-family:Georgia,"Times New Roman",serif;letter-spacing:.01em}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:16px;padding-top:12px;
+    border-top:1px solid rgba(255,255,255,.06);
+    font-size:11.5px;color:#69718a;letter-spacing:.1em;
+  }
+  .card-foot .more{display:inline-flex;align-items:center;gap:5px;color:color-mix(in srgb,var(--pc) 70%, #fff);opacity:0;transform:translateX(-4px);transition:all .22s}
+  .rune-card:hover .card-foot .more,.rune-card:focus-visible .card-foot .more{opacity:1;transform:none}
+
+  /* ---------- 空状态 ---------- */
+  .empty{
+    display:none;text-align:center;padding:90px 20px;color:var(--muted);
+  }
+  .empty.show{display:block}
+  .empty .glyph{font-size:38px;color:rgba(200,170,110,.5);margin-bottom:14px;font-family:Georgia,serif}
+  .empty h3{font-family:Georgia,"Songti SC",serif;font-size:20px;color:var(--gold-bright);letter-spacing:.12em;margin-bottom:8px;font-weight:600}
+  .empty p{font-size:13.5px}
+
+  /* ---------- 底部 ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:34px 32px 44px;
+    text-align:center;color:#6d7589;font-size:12.5px;letter-spacing:.08em;line-height:2;
+  }
+  footer b{color:var(--gold);font-weight:600}
+
+  /* ---------- 弹窗 ---------- */
+  .modal-mask{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(4,6,11,.78);
+    backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+  }
+  .modal-mask.open{opacity:1;visibility:visible}
+  .modal{
+    width:min(620px,100%);max-height:84vh;overflow:auto;
+    border-radius:18px;
+    background:
+      radial-gradient(500px 220px at 100% 0%, color-mix(in srgb,var(--pc,#c8aa6e) 18%, transparent), transparent 70%),
+      linear-gradient(180deg,#141d31,#0d1424);
+    border:1px solid color-mix(in srgb,var(--pc,#c8aa6e) 36%, transparent);
+    padding:30px 32px 28px;
+    transform:translateY(14px) scale(.98);opacity:.6;
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.7);
+  }
+  .modal-mask.open .modal{transform:none;opacity:1}
+  .modal-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .modal-head .card-icon{width:48px;height:48px;border-radius:12px}
+  .modal-head .card-icon svg{width:24px;height:24px}
+  .modal-title{flex:1;min-width:0}
+  .modal-title h3{
+    font-family:Georgia,"Songti SC","SimSun",serif;
+    font-size:24px;letter-spacing:.08em;color:var(--gold-bright);font-weight:600;line-height:1.3;
+  }
+  .modal-title .meta{font-size:12px;letter-spacing:.16em;color:var(--pc,#c8aa6e);margin-top:3px}
+  .modal-close{
+    width:34px;height:34px;flex:none;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    color:#aab2c5;font-size:16px;line-height:1;
+    transition:all .2s;
+  }
+  .modal-close:hover{background:rgba(255,255,255,.12);color:#fff}
+  .modal-divider{height:1px;background:linear-gradient(90deg,var(--pc,#c8aa6e),transparent);opacity:.5;margin:16px 0 16px}
+  .modal-desc{font-size:14.5px;line-height:2;color:#c3cbdb}
+  .modal-desc p+p{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.08)}
+  .modal-foot{display:flex;justify-content:flex-end;margin-top:22px}
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 18px;border-radius:999px;cursor:pointer;
+    border:1px solid color-mix(in srgb,var(--pc,#c8aa6e) 45%, transparent);
+    background:color-mix(in srgb,var(--pc,#c8aa6e) 10%, transparent);
+    color:color-mix(in srgb,var(--pc,#c8aa6e) 80%, #fff);
+    font-size:12.5px;letter-spacing:.1em;font-family:inherit;
+    transition:all .2s;
+  }
+  .copy-btn:hover{background:color-mix(in srgb,var(--pc,#c8aa6e) 22%, transparent);color:#fff}
+  .copy-btn svg{width:14px;height:14px}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1040px){
+    .grid.keystones,.grid.keystones.three{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    .topbar{padding:12px 18px}
+    .top-meta{display:none}
+    .hero{padding:68px 18px 54px}
+    .controls{top:59px;padding:12px 18px}
+    .search-box{flex:1 1 100%}
+    main{padding:0 18px 70px}
+    .path-head{flex-wrap:wrap;gap:14px}
+    .path-titles h2{font-size:25px}
+    .grid.regular{grid-template-columns:1fr}
+    .modal{padding:24px 20px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>
+      </svg>
+    </span>
+    <span>
+      <span class="brand-name">符文图鉴</span><br>
+      <span class="brand-sub">Rune Compendium</span>
+    </span>
+  </a>
+  <div class="top-meta">
+    <span><b>5</b> 大符文系</span>
+    <span><b>17</b> 枚基石符文</span>
+    <span><b>63</b> 枚符文</span>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-ring"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><i></i> RUNETERRA · RUNE ARCHIVE <i></i></div>
+    <h1>符 文 <em>图 鉴</em></h1>
+    <div class="hero-en">Precision · Domination · Sorcery · Resolve · Inspiration</div>
+    <p class="hero-desc">
+      五系符文，六十三枚印记。从精密系的持续压制，到主宰系的瞬间爆发；
+      从巫术系的法术洪流，到坚决系的铜墙铁壁，再到启迪系的奇思妙想——
+      在此查阅每一枚符文的完整效果与数值。
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><b>5</b><span>符文系 PATH</span></div>
+      <div class="stat"><b>17</b><span>基石符文 KEYSTONE</span></div>
+      <div class="stat"><b>63</b><span>符文总数 TOTAL</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="controls" id="controls">
+  <div class="tabs" id="tabs"></div>
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="search" type="text" placeholder="搜索符文名称或效果关键词，如：护盾 / 攻击速度" autocomplete="off">
+  </div>
+</div>
+
+<main id="content"></main>
+
+<div class="empty" id="empty">
+  <div class="glyph">✦</div>
+  <h3>未找到匹配的符文</h3>
+  <p>换个关键词试试，或点击上方标签浏览全部符文。</p>
+</div>
+
+<footer>
+  <div>符文图鉴 · 数据整理自本地文档《符文一览》</div>
+  <div>共收录 <b>5</b> 个符文系 · <b>17</b> 枚基石符文 · <b>63</b> 枚符文 · 具体数值以游戏内实际版本为准</div>
+</footer>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const DATA = [{"path": "精密", "runes": [{"name": "强攻", "desc": ["用3次连续的普攻命中一名敌方英雄时，将造成40 - 180的额外自适应伤害（基于等级）并使其进入易损状态，让其所受的来自任意来源的伤害提升8 - 12%，持续6秒。"]}, {"name": "致命节奏", "desc": ["在你攻击一名敌方英雄时，提供持续6秒的60%(近战)或30%(远程)攻击速度。这个效果至多可叠加至90%(近战)或54%(远程)攻击速度。", "在这个效果叠满后，你的攻击速度可以溢出2.5并且你还会获得50(近战)或75(远程)攻击距离。"]}, {"name": "迅捷步法", "desc": ["攻击和移动会积攒能量层数。在100层时，你的下次攻击会充盈能量。充盈能量的攻击会为你治疗3 - 60(+0.3额外攻击力，+0.2法术强度)生命值并为你提供持续1秒的20%移动速度加成。远程英雄：来自小兵的治疗效果只有20%效能。"]}, {"name": "征服者", "desc": ["普通攻击或伤害型技能在命中一名敌方英雄时会提供2层【征服者】效果，持续6秒，每层效果提供2-4.5适应之力。至多可叠加12次。远程英雄的每次普攻只会提供1层效果。在叠满层数后，你对英雄造成的8%伤害会转化为对自身的治疗效果(远程英雄的转化率为5%)。"]}, {"name": "过量治疗", "desc": ["你身上的溢出治疗效果会变成一个护盾，护盾生命值最多可达10（+9%最大生命值）。", "护盾的积攒方式为：20到100%的来自你自身或友军的治疗效果溢出额。"]}, {"name": "凯旋", "desc": ["参与击杀会回复10%已损失生命值并提升额外的20金币。"]}, {"name": "气定神闲", "desc": ["对敌方英雄造成伤害时每外回复1.5-11(远程80%)法力1秒 持续4秒，或者1.5能量1秒 持续4秒", "参与击杀回复15%最大法力或能量。"]}, {"name": "传说：欢欣", "desc": ["获得3%攻击速度，此外每层传奇效果额外提供1.5%攻击速度（最大层数：10）。", "赚取传奇层数进度的方式为：参与英雄击杀，击杀大型野怪，击杀小兵。"]}, {"name": "传说：韧性", "desc": ["获得5%韧性，此外每层传奇效果额外提供2.5%韧性（最大层数：10）。", "赚取传奇层数进度的方式为：参与英雄击杀，击杀大型野怪，击杀小兵。"]}, {"name": "传说：血统", "desc": ["每层传奇效果额外提供0.4%生命偷取（最大层数：15），满层后提供100最大生命值。", "赚取传奇层数进度的方式为：参与英雄击杀，击杀大型野怪，击杀小兵。"]}, {"name": "致命一击", "desc": ["对生命值低于40%的英雄多造成8%伤害。"]}, {"name": "砍倒", "desc": ["对英雄多造成5%到15%伤害，基于目标英雄的最大生命值比你多多少", "对敌人的额外伤害会线性增长，条件是目标敌人的生命值上限比你多10%到100%。"]}, {"name": "坚毅不倒", "desc": ["当你生命值低于60%时，对英雄多造成5%-11%伤害，最大伤害会在30%生命值时提供。"]}]}, {"path": "主宰", "runes": [{"name": "电刑", "desc": ["在三秒内用3个独立的攻击或技能命中一位英雄时，会造成额外的自适应伤害。伤害值为30—180（+0.4额外攻击力，+0.25法术强度。 冷却时间：20-25秒）"]}, {"name": "掠食者", "desc": ["为你的鞋子附上主动效果“掠食者”。", "获得移动速度的提升，在追击敌方英雄时，会在1.5内会持续增加至最大值的45%、在增加到最大值后，对英雄的伤害性攻击或者技能会终止这个效果。并造成40-120（+0.2额外攻击力）（+0.1法术强度）的额外的自适应伤害。 冷却时间：90-60秒"]}, {"name": "黑暗收割", "desc": ["伤害一名生命值低于50%的英雄时会造成自适应伤害并收割该英雄的灵魂，将黑暗收割的伤害永久提升5. 黑暗收割伤害：20-60（基于等级）（+5伤害乘以灵魂数）（+0.25额外攻击力）（+0.15法术强度） 冷却时间：45秒（参与击杀时重置到1.5秒）"]}, {"name": "丛刃", "desc": ["在攻击敌方英雄时，提供110%的攻击速度给接下来至多3次攻击", "每次攻击的间隔不能超过3秒，否则这个效果就会结束。 冷却时间：8秒，需要先脱离与英雄的战斗形态。 释放普攻重置类技能时可使攻击次数上限提升1。 允许你暂时溢出你的攻击速度上限。"]}, {"name": "恶意中伤", "desc": ["对移动或行动受损的敌人造成10-45额外真实伤害（基于伤害）。", "冷却时间：4秒 会在移动受损之后触发伤害"]}, {"name": "血之滋味", "desc": ["在你伤害一名敌方英雄时为你提供治疗效果。", "治疗效果：18-35（+0.2额外攻击力，+0.1法术强度）生命值（基于等级） 冷却时间：20秒"]}, {"name": "猛然冲击", "desc": ["在离开潜行状态或使用一次突进.跃进.闪烁或传送效果，对英雄造成任何伤害后，你都会获得7穿甲和6法术穿透，持续5秒。", "冷却时间：4秒"]}, {"name": "僵尸守卫", "desc": ["参与击杀敌方守卫时，会使友方的僵尸守卫从敌方守卫的尸体上爬出。", "此外，每生成一个僵尸守卫，提供一个自动适应的加成，1.2攻击力或2法术强度，最多至10层。 在生成10个僵尸守卫后，额外提供10适应之力。 僵尸守卫是可被看见的，持续120秒并且不会算入你的守卫限制"]}, {"name": "幽灵魄罗", "desc": ["在你的守卫消散后，它们会留下一个可以提供60秒视野的幽灵魄罗。附近的敌方英雄会将魄罗吓跑。", "每生成一个幽灵魄罗和在你的幽灵魄罗发现一名敌方英雄时，提供一个自动适应的加成，1.2攻击力或2法术强度，最多10层。 在提供10层后，额外提供10适应之力。"]}, {"name": "眼球收集器", "desc": ["在参与击杀英雄时收集眼球。每个已收集的眼球都会提供一个自动适应的加成，1.2攻击力或2法术强度。", "你的收集会在10个眼球时视为已完成，额外提供一个自动适应的加成，6攻击力或10法术强度。 每次参与击杀英雄提供1个眼球。"]}, {"name": "贪欲猎手", "desc": ["你的造成的伤害值的一部分将转化为全能吸血效果", "全能吸血百分比：1%+2%乘以赏金猎人层数。 你首次参与击杀每位独特的敌方英雄时，都会赚取一层赏金猎人效果。 群体技能：治疗效果会降低至三分之一。"]}, {"name": "灵性猎手", "desc": ["提供主动装备冷却缩短（包括饰品效果），数额相当于15%+5%乘以赏金猎人层数", "你首次参与击杀每位独特的敌方英雄时，都会赚取一层赏金猎人效果。"]}, {"name": "无情猎手", "desc": ["提供额外的非战斗状态移动速度加成，数额相当于5+8乘以赏金猎人层数。", "你首次参与击杀每位独特的敌方英雄时，都会赚取一层赏金猎人效果。"]}, {"name": "终极猎人", "desc": ["你的终极技能获得5%的冷却缩短，外加4%乘以赏金猎人层数。", "你首次参与击杀每位独特的敌方英雄时，都会赚取一层赏金猎人效果。"]}]}, {"path": "巫术", "runes": [{"name": "召唤：艾黎", "desc": ["你的攻击和技能会向目标派出艾黎，来为敌方英雄或为友方英雄套上护盾。", "伤害：10-40（基于等级）+0.1法术强度+0.15额外攻击力。 护盾生命值：35-80（基于等级）+0.25法术强度和+0.4额外攻击力。 艾黎再回到你的位置前无法再次派出。"]}, {"name": "奥术彗星", "desc": ["用技能对一名英雄造成伤害时，会在其位置处召唤一颗彗星，若【奥术彗星】尚未冷却完毕，则改为减少它的剩余冷却时间。", "自适应伤害：30-100（基于等级）（+0.2法术强度+0.35额外攻击力） 冷却时间：20-8秒 冷却缩短： 单体目标技能：20%。 群体目标技能：10%。 持续伤害技能：5%。"]}, {"name": "相位猛冲", "desc": ["在4秒内用3个攻击或者独立的技能命中一位敌方英雄时，会提供25-40%移动速度加成（基于等级）和75%的减速抵抗。", "近战英雄的移动速度加成提升至40-60%。 持续时间：3秒 冷却时间：15秒"]}, {"name": "无效化之法球", "desc": ["在你受到即将使你的生命值降至30%以下的魔法伤害时，会为你提供一个魔法护盾，可吸收的魔法伤害值为：40-120（基于等级）+0.1法术强度和+0.15额外攻击力，持续4秒。", "冷却时间：60秒"]}, {"name": "法力流系带", "desc": ["用一个技能命中一个敌人时，可永久使你的最大法力值提升25，提升法力的上限为250法力。", "在达到250额外法力值后，每5秒回复你1%的已损失法力值。 冷却时间：15秒"]}, {"name": "灵光披风", "desc": ["在你施放一个召唤师技能后，为你提供一个移动速度提升，持续2.5秒，并允许你无视单位的碰撞体积。", "提升：5%-35%移动速度，基于召唤师技能的冷却时间（该召唤师技能的冷却时间越长，则提供的移动速度加成越多）。"]}, {"name": "超然", "desc": ["在达到以下等级时获得加成：", "5级时，+5技能急速； 8级时，+5技能急速； 11级时，参与击杀后，使基础技能的剩余冷却时间缩短20%。"]}, {"name": "迅捷", "desc": ["你身上的移动速度加成多7%效率并提供1%移动速度。"]}, {"name": "绝对专注", "desc": ["在高于70%生命值时，获得一个自适应加成，18攻击力或30法术强度（基于等级）", "在1级时提供1.8攻击力或3法术强度。"]}, {"name": "焦灼", "desc": ["你的下一个技能在命中会使敌方英雄燃烧，在1秒后造成15-35额外魔法伤害（基于等级）。"]}, {"name": "水上行走", "desc": ["在河道时，获得25移动速度并获得一个自动适应的加成，3-18攻击力(基于等级)或5-30法术强度（基于等级）。"]}, {"name": "风暴聚集", "desc": ["每10分钟获得法术强度或者攻击力，自动适应。", "10分钟：+8法术强度 或者 5攻击力 20分钟：+2法术强度 或者 14攻击力 30分钟：+48法术强度 或者 29攻击力 40分钟：+80法术强度 或者 48攻击力 50分钟：+120法术强度 或者 72攻击力 60分钟：+168法术强度 或者 101攻击力"]}]}, {"path": "坚决", "runes": [{"name": "不灭之握", "desc": ["在战斗每过4秒，你对一个英雄发起的下一个普攻将会：", "造成相当于你4%最大生命值的魔法伤害 治疗你2%的最大生命值 你的生命值永久提升5 远程英雄：伤害，治疗效果和提升的永久生命值减少40%"]}, {"name": "余震", "desc": ["在定身住一位敌方英雄后，使你的护甲和魔法抗性提升35+你80%的额外双抗，持续2.5秒。随后会爆炸，对附近的敌人造成魔法伤害。", "伤害值：25-120（+你8%额外的生命值） 冷却时间：20秒 来自余震的双抗加成封顶值：80-150（基于等级）"]}, {"name": "守护者", "desc": ["守护距离离你350码内的友军，以及被你选为技能目标的友军2.5秒。当你持续守护时，如果你或友军在守护持续期间承受的伤害超过一定数额，那么你们两个都会获得一层持续1.5秒的护盾。", "冷却时间：70-40秒 护盾值：70-150+你25%法术强度+你12%额外生命值 触发阈值：90-250折后伤害"]}, {"name": "爆破", "desc": ["当位于防御塔600码内时，在3秒内里持续充能一次针对防御塔的强力攻击。充能攻击造成100（+你35%最大生命值）额外伤害", "冷却伤害：45秒"]}, {"name": "生命源泉", "desc": ["对一名敌方英雄施加移动受损效果会将其标记4秒。", "友方英雄在攻击被标记的敌人时，会在2秒里共获得5+你1%最大生命值的治疗效果"]}, {"name": "护盾猛击", "desc": ["在带有护盾时，基于等级获得1-10护甲和魔法抗性。", "在你获得一个新的护盾时，你的下一次对英雄发起的普攻造成5-30（+1.5%额外生命值）（+8.5%新护盾值）额外自适应伤害。 在护盾消散后，你最多有2秒的时间来使用这个效果。"]}, {"name": "调节", "desc": ["在10分钟时获得+9护甲+9魔抗，并使你的护甲和魔抗提升5%"]}, {"name": "复苏之风", "desc": ["在你受到来自一名敌方英雄伤害之后，你会在10秒里持续回复生命值，总额相当于你4%已损失生命值+6."]}, {"name": "骸骨镀层", "desc": ["在承受来自一名敌方英雄伤害后，你所受的下3次来自英雄的技能或攻击将少30-60伤害。", "持续时间：1.5秒 冷却时间：45秒"]}, {"name": "过度生长", "desc": ["你附近每有8个野怪或小兵死亡，就会使你获得3最大生命值。", "在你吸收120个野怪或小兵时，提供一个额外的3.5%最大生命值"]}, {"name": "复苏", "desc": ["你施放或获得的治疗效果和护盾效果会增强5%，并且如果目标的生命值低于40%，则此数值会提升额外的10%"]}, {"name": "坚定", "desc": ["获得10%韧性和10%减速抵抗。这些数值会基于已损失生命值而最多提升额外的20%韧性和20%减速抵抗。最大值会在30%生命值时达成"]}]}, {"path": "启迪", "runes": [{"name": "冰川增幅", "desc": ["对一名英雄进行普攻时还会使该英雄减速2秒。减速效果会在持续时间内不断增强。", "远程：远程攻击最多可减速30%-40% 近战：近战攻击最多可减速45%-55% 用主动性装备减速一名英雄时，还会发射一束冻结光线来穿透该英雄，冻住附体的地面5秒，使其中的所有单位减速60%。 冷却时间：每个单位7-4秒"]}, {"name": "启封的秘籍", "desc": ["将你的一个已装备的召唤师技能置换成一个新的，单一的召唤师技能。你所置换的每个独特的召唤师技能都会使你的置换时间永久降低20秒（初始召唤冷却时间为4分钟）。", "你的首次置换将在6分钟时变为可用状态 召唤师技能仅在非战斗状态下置换。在使用一个已置换的召唤师技能后，你必须置换3次以上才能再次选择第一个召唤师技能"]}, {"name": "先攻", "desc": ["在进入与英雄战斗的【0.25秒】内，对一名敌方英雄进行攻击或技能将提供【5金币】和【先攻】效果，持续【3秒】，来使你对英雄们造成【10%额外伤害】，并提供【100%(远程英雄70%)】该额外伤害值的金币。", "冷却时间：25~15秒"]}, {"name": "海克斯科技闪现罗网", "desc": ["当【闪现】尚未冷却完毕时，它会被替代为海克斯闪现。", "海克斯闪现：引导两秒后闪烁到一个新位置。 冷却时间：20秒。在你进入与英雄战斗的状态时，会有一个为期10秒的冷却时间"]}, {"name": "神奇之鞋", "desc": ["你在12分钟时获得免费的神奇之鞋，但你在之前不能购买鞋子。你每参与一次击杀，就会使获得鞋子的时间提前45秒。", "有点神奇之靴的可为你提供额外的+10移动速度"]}, {"name": "完美时机", "desc": ["开始游戏时带着一个始动的秒表，可在对局开始14分钟变为一个完美时机秒表。你每参与击杀后，都会使这个时间点提前120秒。", "完美时机秒表有一个一次性使用的凝滞效果（凝滞持续2.5秒）。"]}, {"name": "未来市场", "desc": ["你可以欠债来购买装备。你可以欠的数额会随着时间增加。", "借款费用：50 欠款限额：150+5/分钟 （欠款需要在2分钟后才可使用）。"]}, {"name": "小兵去质器", "desc": ["开始游戏时会带着3个能够立刻击杀并吸收线上小兵的小兵去质器。小兵去质器在游戏最初的180秒内处于冷却状态。", "吸收一个小兵会使你对该类型小兵的伤害永久提升+6%，并且每吸收该类型的另一个小兵，这个伤害加成就会提升+3%。"]}, {"name": "饼干配送", "desc": ["饼干配送：每过两分钟就会获得一个永续夹心饼干，直到6分钟为止。", "饼干可回复你10%的已损失生命值和法力值，使用一个饼干可以永久给予你50最大法力值。 没有法力值的英雄会回复12%已损失生命值"]}, {"name": "星界洞悉", "desc": ["+15召唤师技能急速 +10装备冷却急速"]}, {"name": "行近速率", "desc": ["朝着附近移动受损的敌方英雄移动时，将获得7.5%移动速度加成。朝着任一被你施加了移动受损的敌方英雄移动时，这个加成将提升至15%。", "来自友军控制效果的激活距离：1000"]}, {"name": "时间扭曲补药", "desc": ["在享用一瓶药水或一个饼干时，会即使提供50%的生命值或法力值恢复额度，此外，你会在效果期间获得5%移动速度。"]}]}];
+
+const PATHS = {
+  "精密": { en:"Precision", color:"#e3b84a", icon:"<path d='M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z'/>", tag:"强化攻击与持续输出", ks:4 },
+  "主宰": { en:"Domination", color:"#e0565b", icon:"<path d='M12 2c1.2 3.4 4.6 5 4.6 9.1a4.6 4.6 0 0 1-9.2 0c0-1.2.5-2.2 1.3-3 0 1.5.5 2.3 1.4 2.6C9.7 8 10.4 4.6 12 2z'/><path d='M12 13.5c.9.6 1.5 1.3 1.5 2.3a1.5 1.5 0 0 1-3 0c0-.6.3-1 .8-1.4.2.6.4.9.7 1 .1-.7 0-1.3 0-1.9z'/>", tag:"爆发伤害与狩猎收割", ks:4 },
+  "巫术": { en:"Sorcery", color:"#9d7bff", icon:"<circle cx='12' cy='12' r='3.2'/><path d='M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.6 2.6M16.4 16.4L19 19M19 5l-2.6 2.6M7.6 16.4L5 19'/>", tag:"技能强化与法术操控", ks:3 },
+  "坚决": { en:"Resolve", color:"#4cbf7e", icon:"<path d='M12 3l7.2 3v5.8c0 4.6-3 7.8-7.2 9.4-4.2-1.6-7.2-4.8-7.2-9.4V6z'/><path d='M12 8.2v6.8'/>", tag:"坚韧生存与守护", ks:3 },
+  "启迪": { en:"Inspiration", color:"#3fc9c9", icon:"<path d='M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4'/>", tag:"奇思妙想与规则改写", ks:3 }
+};
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const NUM_RE = /(\d+(?:\.\d+)?(?:\s*[-–—~]\s*\d+(?:\.\d+)?)?%?)/g;
+const fmt = s => esc(s).replace(NUM_RE, '<span class="num">$1</span>');
+
+const svgWrap = inner => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+
+const content = document.getElementById("content");
+const tabsEl = document.getElementById("tabs");
+const searchEl = document.getElementById("search");
+const emptyEl = document.getElementById("empty");
+const modalMask = document.getElementById("modalMask");
+const modalEl = document.getElementById("modal");
+
+let activePath = "全部";
+let query = "";
+let lastFocused = null;
+
+/* ---------- 渲染标签 ---------- */
+function buildTabs(){
+  const total = DATA.reduce((n,p)=>n+p.runes.length,0);
+  const items = [{name:"全部", color:"#c8aa6e", count:total}]
+    .concat(DATA.map(p=>({name:p.path, color:PATHS[p.path].color, count:p.runes.length})));
+  tabsEl.innerHTML = items.map(it=>`
+    <button class="tab ${it.name===activePath?"active":""}" data-path="${esc(it.name)}" style="--c:${it.color}">
+      <span class="dot"></span>${esc(it.name)}<span class="cnt">${it.count}</span>
+    </button>`).join("");
+  tabsEl.querySelectorAll(".tab").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      activePath = btn.dataset.path;
+      tabsEl.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b===btn));
+      applyFilter();
+      if(activePath!=="全部"){
+        const sec = document.getElementById("sec-"+activePath);
+        if(sec) window.scrollTo({top: sec.getBoundingClientRect().top + window.scrollY - 130, behavior:"smooth"});
+      } else {
+        window.scrollTo({top: 0, behavior:"smooth"});
+      }
+    });
+  });
+}
+
+/* ---------- 渲染符文区 ---------- */
+function cardHTML(pathName, rune, isKeystone){
+  const icon = svgWrap(PATHS[pathName].icon);
+  const desc = rune.desc.map(d=>`<p>${fmt(d)}</p>`).join("");
+  return `
+    <article class="rune-card ${isKeystone?"keystone":""}" tabindex="0" role="button"
+      data-path="${esc(pathName)}" data-name="${esc(rune.name)}"
+      aria-label="${esc(rune.name)}${isKeystone?"（基石符文）":""}，点击查看详情">
+      <div class="card-top">
+        <span class="card-icon">${icon}</span>
+        <span class="card-name">${esc(rune.name)}</span>
+        ${isKeystone?'<span class="card-badge">基石符文</span>':''}
+      </div>
+      <div class="card-desc">${desc}</div>
+      <div class="card-foot">
+        <span>${isKeystone?"KEYSTONE":"RUNE"} · ${PATHS[pathName].en.toUpperCase()}</span>
+        <span class="more">查看详情 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>`;
+}
+
+function buildSections(){
+  content.innerHTML = DATA.map(p=>{
+    const meta = PATHS[p.path];
+    const ks = p.runes.slice(0, meta.ks);
+    const rest = p.runes.slice(meta.ks);
+    return `
+      <section class="path-section" id="sec-${esc(p.path)}" data-section="${esc(p.path)}" style="--pc:${meta.color}">
+        <div class="path-head">
+          <div class="path-emblem">${svgWrap(meta.icon)}</div>
+          <div class="path-titles">
+            <h2>${esc(p.path)}</h2>
+            <div class="sub">
+              <span class="en">${meta.en}</span>
+              <span class="tag">${meta.tag}</span>
+            </div>
+          </div>
+          <div class="path-count"><b>${p.runes.length}</b>枚符文</div>
+        </div>
+        <div class="group-title">基石符文 <span>KEYSTONES</span><span class="line"></span></div>
+        <div class="grid keystones ${ks.length===3?"three":""}">${ks.map(r=>cardHTML(p.path,r,true)).join("")}</div>
+        <div class="group-title">常规符文 <span>RUNES</span><span class="line"></span></div>
+        <div class="grid regular">${rest.map(r=>cardHTML(p.path,r,false)).join("")}</div>
+      </section>`;
+  }).join("");
+
+  content.querySelectorAll(".rune-card").forEach(card=>{
+    card.addEventListener("click",()=>openModal(card));
+    card.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();openModal(card);}
+    });
+  });
+}
+
+/* ---------- 筛选 ---------- */
+function applyFilter(){
+  const q = query.trim().toLowerCase();
+  let visibleTotal = 0;
+  content.querySelectorAll(".path-section").forEach(sec=>{
+    const pathOk = activePath==="全部" || sec.dataset.section===activePath;
+    let vis = 0;
+    sec.querySelectorAll(".rune-card").forEach(card=>{
+      const text = card.textContent.toLowerCase();
+      const show = pathOk && (q==="" || text.includes(q));
+      card.style.display = show ? "" : "none";
+      if(show) vis++;
+    });
+    sec.style.display = vis>0 ? "" : "none";
+    visibleTotal += vis;
+  });
+  emptyEl.classList.toggle("show", visibleTotal===0);
+}
+
+/* ---------- 弹窗 ---------- */
+function findRune(name){
+  for(const p of DATA){
+    const r = p.runes.find(x=>x.name===name);
+    if(r) return {path:p.path, rune:r};
+  }
+  return null;
+}
+
+function openModal(card){
+  const name = card.dataset.name;
+  const found = findRune(name);
+  if(!found) return;
+  const {path, rune} = found;
+  const meta = PATHS[path];
+  const isKs = rune===DATA.find(p=>p.path===path).runes.slice(0, meta.ks)[0]
+    || DATA.find(p=>p.path===path).runes.slice(0, meta.ks).includes(rune);
+  lastFocused = card;
+  modalEl.style.setProperty("--pc", meta.color);
+  modalEl.innerHTML = `
+    <div class="modal-head">
+      <span class="card-icon">${svgWrap(meta.icon)}</span>
+      <div class="modal-title">
+        <h3>${esc(rune.name)}</h3>
+        <div class="meta">${esc(path)} · ${meta.en.toUpperCase()}${isKs?" · 基石符文":""}</div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-desc">${rune.desc.map(d=>`<p>${fmt(d)}</p>`).join("")}</div>
+    <div class="modal-foot">
+      <button class="copy-btn" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span>复制符文描述</span>
+      </button>
+    </div>`;
+  modalMask.classList.add("open");
+  modalMask.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  modalEl.querySelector("#modalClose").addEventListener("click", closeModal);
+  modalEl.querySelector("#copyBtn").addEventListener("click", async ()=>{
+    const text = `${rune.name}（${path}${isKs?"·基石符文":""}）\n${rune.desc.join("\n")}`;
+    const btn = modalEl.querySelector("#copyBtn span");
+    try{
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "已复制 ✓";
+    }catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); btn.textContent = "已复制 ✓"; }
+      catch(_){ btn.textContent = "复制失败"; }
+      ta.remove();
+    }
+    setTimeout(()=>{ btn.textContent = "复制符文描述"; }, 1800);
+  });
+  modalEl.querySelector("#modalClose").focus();
+}
+
+function closeModal(){
+  modalMask.classList.remove("open");
+  modalMask.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  if(lastFocused) lastFocused.focus();
+}
+
+modalMask.addEventListener("click", e=>{ if(e.target===modalMask) closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && modalMask.classList.contains("open")) closeModal(); });
+
+/* ---------- 搜索 ---------- */
+let t;
+searchEl.addEventListener("input", ()=>{
+  clearTimeout(t);
+  t = setTimeout(()=>{ query = searchEl.value; applyFilter(); }, 120);
+});
+
+/* ---------- 初始化 ---------- */
+buildTabs();
+buildSections();
+applyFilter();
+</script>
+</body>
+</html>
